@@ -199,6 +199,16 @@ class IssueRole:
         if has_explicit_title:
             issue_no = str(target)
 
+        # Keep the repository separator in e.g. owner/project#42#issuecomment-1.
+        fragment = ""
+        if self.uri_config in ("issues_uri", "issues_pr_uri"):
+            target, _, anchor = issue_no.rpartition("#")
+            if anchor and (
+                target.isdecimal() or self.EXTERNAL_REPO_REGEX.fullmatch(target)
+            ):
+                issue_no = target
+                fragment = f"#{anchor}"
+
         repo_match = self.EXTERNAL_REPO_REGEX.match(issue_no)
 
         if repo_match:
@@ -214,6 +224,7 @@ class IssueRole:
         else:
             text = self.format_text(config, issue_no)
             ref = _get_uri(self.uri_config, config, issue_no)
+        ref += fragment
         if has_explicit_title:
             return nodes.reference(text=title, refuri=ref, **options)
         else:

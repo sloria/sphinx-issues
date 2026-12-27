@@ -93,6 +93,15 @@ Use the ``:issue:``  and ``:pr:`` roles in your docs like so:
 
     See PR :pr:`58`
 
+Append a URL fragment to link directly to a comment. The fragment is
+included in the URL but omitted from the link text.
+
+.. code-block:: rst
+
+    See :issue:`42#issuecomment-12345`.
+
+    See :pr:`the review <sloria/konch#58#discussion_r123>`.
+
 
 The ``:user:`` role links to user profiles (GitHub by default, but can be configured via the ``issues_user_uri`` config variable).
 
