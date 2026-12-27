@@ -106,6 +106,11 @@ The ``:commit:`` role links to commits.
 
     Thanks to :user:`bitprophet` for the idea!
 
+You can keep a numeric GitHub user ID in the source with
+``:user:`578543+webknjaz```. The link displays ``@webknjaz`` and uses
+``webknjaz`` in the URL. The extension does not look up the ID or check
+whether the username has changed.
+
 You can also change the text of the hyperlink:
 
 .. code-block:: rst

@@ -117,6 +117,20 @@ def inliner_with_config(app_with_config):
         (
             user_role,
             "user",
+            "578543+webknjaz",
+            "@webknjaz",
+            "https://github.com/sponsors/webknjaz",
+        ),
+        (
+            user_role,
+            "user",
+            "dev+team",
+            "@dev+team",
+            "https://github.com/sponsors/dev+team",
+        ),
+        (
+            user_role,
+            "user",
             "Steven Loria <sloria>",
             "Steven Loria",
             "https://github.com/sponsors/sloria",
@@ -274,6 +288,13 @@ def inliner_custom_uri(app_custom_uri):
             "https://gitlab.company.com/myteam/super_great_project/-/merge_requests/42",
         ),
         (user_role, "user", "sloria", "@sloria", "https://gitlab.company.com/sloria"),
+        (
+            user_role,
+            "user",
+            "Contributor <123+some-user>",
+            "Contributor",
+            "https://gitlab.company.com/some-user",
+        ),
         (
             user_role,
             "user",

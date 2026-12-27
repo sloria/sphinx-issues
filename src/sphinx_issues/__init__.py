@@ -212,6 +212,9 @@ class IssueRole:
                 (group, project),
             )
         else:
+            if self.uri_config == "issues_user_uri":
+                # GitHub's noreply addresses use ID+handle as the local part.
+                issue_no = re.sub(r"^[0-9]+\+(?=[\w-]+$)", "", issue_no)
             text = self.format_text(config, issue_no)
             ref = _get_uri(self.uri_config, config, issue_no)
         if has_explicit_title:
