@@ -88,6 +88,20 @@ def inliner_with_config(app_with_config):
         (
             issue_role,
             "issue",
+            "42#issuecomment-12345",
+            "#42",
+            "https://github.com/marshmallow-code/marshmallow/issues/42#issuecomment-12345",
+        ),
+        (
+            pr_role,
+            "pr",
+            "foo/bar#42#discussion_r123",
+            "foo/bar#42",
+            "https://github.com/foo/bar/pull/42#discussion_r123",
+        ),
+        (
+            issue_role,
+            "issue",
             "Hard Issue <42>",
             "Hard Issue",
             "https://github.com/marshmallow-code/marshmallow/issues/42",
@@ -265,6 +279,13 @@ def inliner_custom_uri(app_custom_uri):
             "Not my business <foo/bar#42>",
             "Not my business",
             "https://gitlab.company.com/foo/bar/-/issues/42",
+        ),
+        (
+            issue_role,
+            "issue",
+            "Details <foo/bar#42#note_123>",
+            "Details",
+            "https://gitlab.company.com/foo/bar/-/issues/42#note_123",
         ),
         (
             pr_role,
